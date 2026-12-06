@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Modul ACLS: Gangguan Sirkulasi (Syok)</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#fff7f0;--card:#fff;--tx:#2a1d1a;--mut:#7a6a63;--ac:#d9480f;--ac2:#f59f00;--ok:#2f9e44;--bad:#c92a2a;--bd:#f1d9c9;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1b1412;--card:#271d1a;--tx:#f6ebe5;--mut:#b9a79e;--ac:#ff8a4c;--ac2:#fcc419;--ok:#69db7c;--bad:#ff8787;--bd:#43322c}}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{padding:22px 16px 10px;text-align:center}
+h1{margin:0;font-size:1.5rem}h1 span{color:var(--ac)}
+.sub{color:var(--mut);font-size:.9rem;margin:4px 0 12px}
+.ecg{width:100%;max-width:420px;height:46px}
+.ecg path{stroke:var(--ac);stroke-width:2.5;fill:none;stroke-dasharray:600;stroke-dashoffset:600;animation:d 2.8s linear infinite}
+@keyframes d{to{stroke-dashoffset:-600}}
+.bar{height:8px;background:var(--bd);border-radius:9px;max-width:520px;margin:8px auto 0;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--ac),var(--ac2));transition:width .4s}
+nav{display:flex;gap:6px;overflow-x:auto;padding:10px 12px;position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:5}
+nav button{flex:none;border:1px solid var(--bd);background:var(--card);color:var(--tx);padding:8px 13px;border-radius:99px;cursor:pointer;font:inherit;font-size:.88rem}
+nav button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+nav button.seen::after{content:" ✓";color:var(--ok)}
+main{max-width:720px;margin:0 auto;padding:6px 14px 50px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:16px;margin:12px 0}
+h2{margin:6px 0 8px;font-size:1.25rem}h3{margin:0 0 6px;font-size:1.05rem}
+.pill{display:inline-block;background:var(--ac);color:#fff;border-radius:99px;padding:2px 10px;font-size:.78rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.flip{perspective:700px;height:140px;cursor:pointer;position:relative}
+.flip div{position:absolute;inset:0;border-radius:14px;padding:10px;display:flex;align-items:center;justify-content:center;text-align:center;backface-visibility:hidden;transition:transform .5s;font-size:.85rem}
+.flip .f{background:var(--ac);color:#fff;font-weight:700}
+.flip .b{background:var(--card);border:2px solid var(--ac);transform:rotateY(180deg)}
+.flip.on .f{transform:rotateY(180deg)}.flip.on .b{transform:rotateY(0)}
+.btn{background:var(--ac);color:#fff;border:0;border-radius:12px;padding:10px 16px;font:inherit;cursor:pointer}
+.btn.g{background:transparent;color:var(--ac);border:1px solid var(--ac)}
+.opt{display:block;width:100%;text-align:left;margin:7px 0;padding:11px 13px;border-radius:12px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font:inherit;cursor:pointer}
+.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 15%,var(--card))}
+.opt.no{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 15%,var(--card))}
+.note{font-size:.85rem;color:var(--mut);border-left:3px solid var(--ac2);padding-left:10px;margin-top:10px}
+.warn{background:color-mix(in srgb,var(--bad) 14%,var(--card));border-radius:12px;padding:12px;margin-top:10px}
+.upd{background:color-mix(in srgb,var(--ac2) 18%,var(--card));border-radius:12px;padding:10px 12px;margin-top:10px;font-size:.9rem}
+.dose{font-weight:700;color:var(--ac)}
+.row{display:flex;gap:8px;justify-content:space-between;margin-top:12px}
+.fb{border:2px solid var(--bd);border-radius:12px;padding:10px 12px;cursor:pointer;background:var(--card)}.fb:hover{border-color:var(--ac)}.fb .ft{font-weight:600}.fb .fd{font-weight:400;font-size:.92rem;margin-top:8px}
+.k1{background:color-mix(in srgb,var(--ac) 14%,var(--card))}.k2{background:color-mix(in srgb,var(--ac2) 20%,var(--card))}.k3{background:color-mix(in srgb,var(--ok) 18%,var(--card))}.k4{background:color-mix(in srgb,#4dabf7 20%,var(--card))}
+.ar{text-align:center;color:var(--ac);line-height:1.5}
+.chk{display:flex;gap:10px;align-items:center;padding:8px 4px;border-bottom:1px dashed var(--bd);cursor:pointer}.chk input{width:20px;height:20px;accent-color:var(--ac)}
+.v{padding:12px;border-radius:12px;margin-top:10px;font-weight:600;background:color-mix(in srgb,var(--ok) 18%,var(--card))}.v.u{background:color-mix(in srgb,var(--bad) 16%,var(--card))}.v.w{background:color-mix(in srgb,var(--ac2) 22%,var(--card))}
+select,input[type=number]{width:100%;padding:9px;border-radius:10px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);font:inherit;margin:4px 0 10px}
+.tw{overflow-x:auto}table{border-collapse:collapse;font-size:.82rem;min-width:100%}td,th{border:1px solid var(--bd);padding:6px 8px;text-align:left}th{background:color-mix(in srgb,var(--ac) 12%,var(--card))}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.steps button{padding:8px 4px;font-size:.78rem}
+</style></head><body>
+<header>
+<svg class="ecg" viewBox="0 0 420 46"><path d="M0 28H90l8-4 8 4h30l6 6 8-30 8 36 8-12h40l8-4 8 4h40l6 6 8-30 8 36 8-12h80"/></svg>
+<h1>Gangguan Sirkulasi <span>(Syok)</span></h1>
+<div class="sub">Modul belajar mandiri untuk Penata Anestesi · ACLS · Mengacu pada AHA 2025 dan pedoman terkini</div>
+<div class="bar"><i id="pg"></i></div>
+</header>
+<nav id="nav"></nav>
+<main id="app"></main>
+<script>
+var tabs=[["Mulai","start"],["Jenis Syok","jenis"],["Pengkajian","kaji"],["Tatalaksana","tata"],["Syok Spesifik","spes"],["Kalkulator","kalk"],["Kasus","kasus"],["Kuis","kuis"],["Pustaka","pustaka"]];
+var seen={},cur=0,nav=document.getElementById("nav"),app=document.getElementById("app"),R={};
+function $(h){var d=document.createElement("div");d.innerHTML=h;return d}
+function go(i){cur=i;seen[i]=1;nav.innerHTML="";tabs.forEach(function(t,j){var b=document.createElement("button");b.textContent=t[0];b.className=(j==cur?"on ":"")+(seen[j]&&j!=cur?"seen":"");b.onclick=function(){go(j)};nav.appendChild(b)});app.innerHTML="";R[tabs[i][1]](app);document.getElementById("pg").style.width=(Object.keys(seen).length/tabs.length*100)+"%";window.scrollTo(0,0)}
+function nextBtn(el){if(cur<tabs.length-1){var d=$('<div class="row"><span></span><button class="btn">Lanjut: '+tabs[cur+1][0]+' →</button></div>');d.querySelector("button").onclick=function(){go(cur+1)};el.appendChild(d)}}
+function tog(c,s){c.onclick=function(){var h=c.querySelector(s);h.style.display=h.style.display=="none"?"block":"none"}}
+function acc(el,items){items.forEach(function(d){var c=$('<div class="card" style="cursor:pointer"><h3>'+d[0]+'</h3><div class="hid" style="display:none">'+d[1]+'</div></div>').firstChild;tog(c,".hid");el.appendChild(c)})}
+function fbox(t,k,d){var b=$('<div class="fb '+k+'"><div class="ft">'+t+'</div><div class="fd" style="display:none">'+d+'</div></div>').firstChild;tog(b,".fd");return b}
+function ar(){return $('<div class="ar">▼</div>').firstChild}
+function quiz(el,Q,title,intro){var i=0,sc=0,c=$('<div class="card"><h2>'+title+'</h2><p>'+intro+'</p><div id="q"></div></div>');
+function draw(){var q=c.querySelector("#q");if(i>=Q.length){q.innerHTML='<div class="v">Selesai! Skor kamu: '+sc+' dari '+Q.length+'</div><div class="row"><button class="btn g" id="rs">Ulangi</button></div>';q.querySelector("#rs").onclick=function(){i=0;sc=0;draw()};return}
+var x=Q[i];q.innerHTML='<span class="pill">'+(i+1)+'/'+Q.length+'</span><h3 style="margin-top:8px">'+x[0]+'</h3><div id="o"></div><div id="fb"></div>';
+x[1].forEach(function(o,k){var b=document.createElement("button");b.className="opt";b.innerHTML=o;b.onclick=function(){q.querySelectorAll(".opt").forEach(function(a,j){a.disabled=true;if(j==x[2])a.classList.add("ok")});if(k!=x[2])b.classList.add("no");else sc++;q.querySelector("#fb").innerHTML='<div class="note">'+x[3]+'</div><div class="row"><span></span><button class="btn" id="n">'+(i<Q.length-1?"Lanjut →":"Lihat skor")+'</button></div>';q.querySelector("#n").onclick=function(){i++;draw()}};q.querySelector("#o").appendChild(b)})}
+draw();el.appendChild(c)}
+
+R.start=function(el){
+el.appendChild($('<div class="card"><span class="pill">Tujuan</span><h2>Apa yang akan kamu kuasai?</h2><p>Peserta mampu menjelaskan pengertian gangguan sirkulasi (syok), melakukan penilaian awal pada kasus syok, dan melakukan penatalaksanaannya.</p></div>'));
+el.appendChild($('<div class="card"><h2>Apa itu syok?</h2><p>Kondisi mengancam jiwa karena sistem sirkulasi tidak mampu menyuplai oksigen dan nutrien ke jaringan, sehingga terjadi hipoksia dan fungsi sel tidak adekuat, yang dapat berlanjut menjadi kegagalan organ dan kematian.</p></div>'));
+var F=[["Pompa jantung adekuat","Bila gagal: syok kardiogenik."],["Sistem sirkulasi (pembuluh) efektif","Bila pembuluh melebar besar-besaran: syok distributif. Bila ada penekanan pada jantung: syok obstruktif."],["Volume darah adekuat","Bila volume turun: syok hipovolemik."]];
+var c=$('<div class="card"><h2>Aliran darah ke jaringan butuh 3 komponen</h2><p class="note" style="margin-top:0">Ketuk kartu untuk membalik.</p><div class="grid"></div></div>');
+F.forEach(function(f){var d=$('<div class="flip"><div class="f">'+f[0]+'</div><div class="b">'+f[1]+'</div></div>').firstChild;d.onclick=function(){d.classList.toggle("on")};c.querySelector(".grid").appendChild(d)});el.appendChild(c);
+var S=[["Initial","Metabolisme aerob berubah menjadi anaerob, kadar asam laktat naik, tanda klinis belum tampak."],["Kompensasi","Saraf simpatis aktif: katekolamin naik, vasokonstriksi dan aliran darah diprioritaskan ke organ vital, aldosteron naik sehingga urine turun, nadi naik, glukosa naik."],["Progresif","Imbalans elektrolit, asidosis metabolik dan respiratorik, edema perifer, takiaritmia, hipotensi, pucat, kulit dingin, kesadaran menurun."],["Refrakter","Kerusakan sel dan organ yang tidak dapat pulih, berujung kematian."]];
+var s=$('<div class="card"><h2>4 tahap syok</h2><div class="steps" id="st"></div><div class="v w" id="sd" style="font-weight:400">Ketuk salah satu tahap.</div></div>');
+S.forEach(function(x){var b=document.createElement("button");b.className="btn g";b.textContent=x[0];b.onclick=function(){s.querySelector("#sd").innerHTML="<b>"+x[0]+":</b> "+x[1]};s.querySelector("#st").appendChild(b)});el.appendChild(s);
+el.appendChild($('<div class="card"><span class="pill">Catatan pembaruan</span><p>AHA 2025 tidak memiliki algoritma khusus untuk syok. AHA 2025 relevan pada target MAP ≥ 65 mmHg pasca henti jantung, serta penyebab reversibel dan keadaan khusus (anafilaksis, emboli paru). Untuk sepsis dipakai Surviving Sepsis Campaign 2026, untuk perdarahan dipakai prinsip ATLS edisi 10 dan damage control resuscitation. Bagian yang berbeda dari materi pelatihan ditandai kotak kuning.</p></div>'));
+nextBtn(el)};
+
+R.jenis=function(el){
+el.appendChild($('<div class="card"><h2>4 klasifikasi syok</h2><p class="note" style="margin-top:0">Ketuk kartu untuk membuka mekanisme dan penyebabnya.</p></div>'));
+acc(el,[["💧 Syok hipovolemik","<p><b>Mekanisme:</b> penurunan preload.</p><ul><li><b>Hemoragik:</b> trauma, perdarahan saluran cerna, ruptur aneurisma.</li><li><b>Non-hemoragik:</b> diare, muntah, luka bakar.</li></ul>"],
+["🫀 Syok kardiogenik","<p><b>Mekanisme:</b> penurunan pompa jantung.</p><ul><li>Disfungsi sistolik: infark miokard, kardiomiopati, hipertensi pulmonal.</li><li>Disfungsi diastolik: hipertrofi ventrikel, kardiomiopati.</li><li>Disritmia: bradiaritmia, takiaritmia.</li><li>Gangguan struktur: stenosis atau regurgitasi, ruptur septal.</li></ul>"],
+["🌡️ Syok distributif","<p><b>Mekanisme:</b> pelebaran pembuluh darah besar-besaran, resistensi vaskular sistemik (SVR) turun, preload relatif turun.</p><ul><li><b>Sepsis:</b> pneumonia, peritonitis, prosedur invasif.</li><li><b>Neurogenik:</b> cedera medula spinalis, anestesi spinal, depresi pusat vasomotor.</li><li><b>Anafilaktik:</b> reaksi hipersensitivitas.</li></ul>"],
+["🚧 Syok obstruktif","<p><b>Mekanisme:</b> pengisian diastolik ventrikel terhambat karena kompresi pada jantung atau sirkulasi.</p><ul><li>Tamponade jantung</li><li>Tension pneumotoraks</li><li>Emboli paru</li></ul>"]]);
+var c=$('<div class="card"><h2>Pembeda cepat (alat bantu belajar)</h2><label>Tekanan vena jugularis (JVP)</label><select id="a"><option value="">Pilih…</option><option value="r">Rendah / kolaps</option><option value="t">Tinggi / distensi</option></select><label>Kulit</label><select id="b"><option value="">Pilih…</option><option value="d">Dingin dan lembab</option><option value="h">Hangat</option></select><div id="rs"></div><p class="note">Syok bisa campuran; ini hanya penuntun berpikir, bukan diagnosis.</p></div>');
+function upd(){var a=c.querySelector("#a").value,b=c.querySelector("#b").value,r=c.querySelector("#rs");if(!a||!b){r.innerHTML="";return}
+var m={rd:"Pikirkan <b>hipovolemik</b> (atau distributif lanjut).",td:"Pikirkan <b>kardiogenik</b> (paru basah/edema paru) atau <b>obstruktif</b> (paru jernih: tension pneumotoraks, tamponade, emboli paru).",rh:"Pikirkan <b>distributif</b> (sepsis, anafilaksis, neurogenik).",th:"Tidak khas: pikirkan kombinasi, misalnya distributif dengan gangguan jantung."};
+r.innerHTML='<div class="v w">'+m[a+b]+'</div>'}
+c.querySelector("#a").onchange=upd;c.querySelector("#b").onchange=upd;el.appendChild(c);nextBtn(el)};
+
+R.kaji=function(el){
+el.appendChild($('<div class="card"><h2>Fokus pengkajian: ABC lalu tanda syok</h2><p>Ketuk setiap sistem untuk melihat tanda dan gejalanya.</p></div>'));
+acc(el,[["Perifer","Nadi perifer melemah, kulit dingin dan lembab, CRT &gt; 2 detik, pucat, sianosis."],["Renal","Urine &lt; 0,5 mL/kgBB/jam, ureum dan kreatinin naik, berat jenis urine naik."],["Serebral","Ansietas, pusing, agitasi, kesadaran menurun."],["Kardiopulmonal","TD turun, takikardia, disritmia, JVP/CVP turun, takipnea, SpO2 turun, gagal napas."],["Gastrointestinal","Bunyi usus turun, ileus paralitik, hiper/hipoglikemia."],["Hepatik","Enzim hati (ALT, AST) dan laktat naik."]]);
+var Sg=["CRT > 2 detik","Kulit dingin dan lembab / pucat","Nadi perifer lemah","Tekanan darah turun","Takikardia","Takipnea","Urine < 0,5 mL/kgBB/jam","Kesadaran menurun / gelisah"];
+var c=$('<div class="card"><h2>Skrining tanda syok</h2><p>Centang temuan pada pasien:</p><div id="cl"></div><div class="v" id="vd">Belum ada temuan.</div></div>');
+Sg.forEach(function(t){var l=$('<label class="chk"><input type="checkbox"> '+t+'</label>').firstChild;l.querySelector("input").onchange=function(){var n=c.querySelectorAll("input:checked").length,v=c.querySelector("#vd");if(n<=1){v.className="v";v.textContent=n?"1 temuan: belum khas, tetap pantau.":"Belum ada temuan."}else if(n<4){v.className="v w";v.textContent=n+" temuan: waspada syok, mulai ABC dan cari penyebab."}else{v.className="v u";v.textContent=n+" temuan: curiga kuat syok. Segera ABC, akses IV, panggil bantuan."}};c.querySelector("#cl").appendChild(l)});el.appendChild(c);
+el.appendChild($('<div class="card"><h3>Posisi kaki ditinggikan</h3><p>Angkat kaki sekitar 30 cm; sekitar 300-500 mL darah berpindah dari kaki ke sirkulasi sentral. <b>Kontraindikasi:</b> trauma servikal (dan, secara umum, kecurigaan cedera tulang belakang, pelvis atau tungkai).</p></div>'));
+el.appendChild($('<div class="card"><h3>Menaksir TD dari perabaan nadi</h3><p>Perkiraan kasar: bila nadi karotis teraba, TD sistolik kira-kira ≥ 60 mmHg; femoralis ≥ 70; radialis ≥ 80; dorsalis pedis ≥ 90. Bila nadi teraba di area tersebut, TD kemungkinan lebih tinggi dari angka itu.</p><div class="upd">Ini hanya perkiraan kasar dan tidak menggantikan pengukuran. Angka pada gambar materi pelatihan perlu dikonfirmasi fasilitator.</div></div>'));
+nextBtn(el)};
+
+R.tata=function(el){
+el.appendChild($('<div class="card"><h2>Alur tatalaksana awal</h2><p>Ketuk setiap kotak untuk membuka penjelasan.</p></div>'));
+var fc=$('<div class="card"></div>').firstChild;
+fc.appendChild(fbox('A · Airway','k1','Pastikan jalan napas paten.'));fc.appendChild(ar());
+fc.appendChild(fbox('B · Breathing','k2','Beri oksigen; pertahankan SaO2 lebih dari 95% (target umum ≥ 94%).'));fc.appendChild(ar());
+fc.appendChild(fbox('C · Circulation','k3','<ul><li>Hentikan perdarahan eksternal dengan <b>penekanan langsung</b>.</li><li>Pasang akses IV berukuran besar (no. 14 atau 16); sedikitnya dua jalur.</li><li>Beri cairan hangat dengan tetesan cepat sesuai jenis syok.</li><li>Posisikan kaki lebih tinggi bila tidak ada kontraindikasi.</li></ul><div class="upd"><b>Pembaruan:</b> pada perdarahan, kristaloid awal dibatasi sekitar 1 liter (ATLS 10), bukan 1-2 liter.</div>'));fc.appendChild(ar());
+fc.appendChild(fbox('Kenali jenis syok','k4','Tentukan hipovolemik, kardiogenik, distributif, atau obstruktif, lalu lanjut ke tab Syok Spesifik. Pada kardiogenik nilai: masalah <b>volume</b>, <b>pompa</b>, atau <b>irama</b>?'));fc.appendChild(ar());
+fc.appendChild(fbox('Pasien trauma: ABC + DEFG','k2','<b>D</b>isability: kesadaran, pupil, fungsi sensorik dan motorik.<br><b>E</b>xposure: periksa seluruh tubuh, DOTS (Deformity, Open wounds, Tenderness, Swelling).<br><b>F</b>oley catheter: pantau produksi urine.<br><b>G</b>astric tube (NGT): dekompresi lambung, kurangi risiko aspirasi.'));fc.appendChild(ar());
+fc.appendChild(fbox('Monitor','k3','Kardiopulmonal: HR dan irama, RR, TD, MAP, kulit, CRT, bunyi paru. Oksigenasi: oksimetri, AGD. Cairan: intake-output, berat badan, drainase. Neurologis: kesadaran. Laboratorium: Ht, Hb, aPTT. Beri dukungan psikososial dan pantau komplikasi.'));fc.appendChild(ar());
+fc.appendChild(fbox('Evaluasi: perfusi optimal bila…','k4','Kulit hangat, tidak pucat; CRT &lt; 2 detik; vena jugularis tidak kolaps/distensi; TD dalam 20 mmHg dari TD sebelum syok; intake-output seimbang; HR 60-100 kuat dan teratur; RR 10-20; MAP sekitar 70 mmHg (minimal ≥ 65); urine 30-60 mL/jam.<div class="upd">Materi pelatihan menulis "Mean Atrial Pressure"; yang benar adalah <b>Mean Arterial Pressure</b>.</div>'));
+el.appendChild(fc);nextBtn(el)};
+
+R.spes=function(el){
+el.appendChild($('<div class="card"><h2>Penanganan spesifik per jenis syok</h2><p class="note" style="margin-top:0">Dosis obat hanya acuan belajar; pemberian atas instruksi dokter.</p></div>'));
+acc(el,[["💧 Hipovolemik","<ul><li>Hentikan kehilangan cairan/darah, kembalikan volume sirkulasi.</li><li>Cairan awal: bolus kristaloid hangat sekitar <b>1 liter</b>; jangan melanjutkan kristaloid berlebihan.</li><li>Pada perdarahan kelas III-IV: <b>produk darah dini</b> (rasio mendekati 1:1:1), hipotensi permisif sampai perdarahan terkontrol, cegah hipotermia, asam traneksamat dalam 3 jam pertama bila sesuai protokol.</li></ul><div class='upd'><b>Pembaruan:</b> materi pelatihan memuat awal 1-2 liter dan aturan 3:1 (3 mL kristaloid per 1 mL darah hilang). Aturan ini bersifat historis dan tidak lagi menjadi acuan utama; lihat tab Kalkulator.</div>"],
+["🫀 Kardiogenik","<ul><li>Nilai masalah utama: volume (beri cairan, nilai kecukupan), pompa, atau irama (takiaritmia/bradiaritmia sesuai algoritma masing-masing).</li><li>Pendekatan klasik berdasar TD sistolik: &gt; 100 mmHg, vasodilator (nitrogliserin); 70-100 tanpa tanda syok, inotropik (dobutamin); 70-100 dengan tanda syok, vasopresor (dopamin); &lt; 70 dengan tanda syok, norepinefrin.</li><li>Lanjutan: angiografi dan intervensi koroner perkutan, pompa balon intra-aorta, bedah.</li></ul><div class='upd'><b>Catatan:</b> praktik terkini cenderung memilih norepinefrin (bila hipotensi berat) dan dobutamin (bila butuh inotropik); dopamin kurang disukai karena risiko aritmia. Mohon dikonfirmasi fasilitator.</div>"],
+["🦠 Septik","<ul><li>Pasien bersyok septik adalah kedaruratan: mulai resusitasi segera.</li><li>Ambil kultur darah (dan lainnya) sebelum antibiotik bila tidak menunda terapi; ukur laktat.</li><li><b>Antibiotik secepatnya, idealnya dalam 1 jam</b> pada syok septik.</li><li>Kristaloid seimbang minimal <b>30 mL/kgBB dalam 3 jam pertama</b> (disesuaikan kondisi pasien), nilai ulang sering.</li><li>Vasopresor bila hipotensi menetap: <b>norepinefrin</b> lini pertama, boleh dimulai lewat jalur perifer. Target awal MAP <b>65 mmHg</b> (usia ≥ 65 tahun: 60-65).</li><li>Kendalikan sumber infeksi segera (idealnya dalam 6 jam).</li></ul><div class='upd'><b>Pembaruan:</b> materi pelatihan memuat 6-10 L kristaloid + 2-4 L koloid, target CVP 8-12, dopamin, dan transfusi untuk Ht 30%. Pendekatan itu sudah ditinggalkan oleh pedoman SSC terbaru.</div>"],
+["🐝 Anafilaktik","<ul><li><b>Epinefrin intramuskular</b> adalah obat lini pertama (dewasa lazimnya 0,3-0,5 mg di paha anterolateral), dapat diulang.</li><li>Pertahankan airway: bronkodilator nebulisasi; intubasi, atau krikotirotomi bedah bila perlu.</li><li>Cairan isotonik IV untuk hipotensi; posisikan kaki lebih tinggi.</li><li>Antihistamin (difenhidramin) sebagai tambahan, bukan pengganti epinefrin.</li></ul><div class='upd'>Dosis dan urutan obat berasal dari praktik umum, belum dicocokkan dengan teks lengkap AHA 2025 Part 10 (yang berfokus pada henti jantung akibat anafilaksis). Mohon dikonfirmasi fasilitator.</div>"],
+["🦴 Neurogenik","<ul><li>Stabilisasi spinal (misalnya cervical collar).</li><li>Vasopresor untuk mempertahankan TD dan perfusi organ.</li><li>Atropin untuk bradikardia.</li><li>Hati-hati pemberian cairan: hipotensi bukan karena kehilangan cairan.</li><li>Pantau hipotermia akibat disfungsi hipotalamus.</li></ul><div class='upd'>Materi pelatihan menyebut metilprednisolon dosis tinggi untuk cedera medula spinalis. Penggunaan rutinnya kini diperdebatkan dan umumnya tidak dianjurkan; mohon dikonfirmasi fasilitator.</div>"],
+["🚧 Obstruktif","<ul><li>Kenali sedini mungkin lalu atasi penyebab obstruksi.</li><li><b>Tamponade jantung:</b> perikardiosentesis.</li><li><b>Tension pneumotoraks:</b> needle decompression atau pemasangan chest tube.</li><li><b>Emboli paru:</b> terapi trombolitik sesuai indikasi dokter untuk mengembalikan sirkulasi paru.</li></ul>"]]);
+nextBtn(el)};
+
+R.kalk=function(el){
+var P=[[0,15],[15,30],[30,40],[40,100]];
+var c=$('<div class="card"><h2>Kalkulator perkiraan kehilangan darah</h2><p>Dewasa. EBV = 70 mL × BB; EBL = persentase × EBV.</p><label>Berat badan (kg)</label><input type="number" id="bb" inputmode="decimal" value="70"><label>Kelas syok hemoragik</label><select id="kl"><option value="0">Kelas I (&lt; 15%)</option><option value="1">Kelas II (15-30%)</option><option value="2" selected>Kelas III (30-40%)</option><option value="3">Kelas IV (&gt; 40%)</option></select><div id="rs"></div></div>');
+function upd(){var bb=parseFloat(c.querySelector("#bb").value),k=+c.querySelector("#kl").value,r=c.querySelector("#rs");if(!bb||bb<=0){r.innerHTML="";return}var e=70*bb,p=P[k],lo=Math.round(e*p[0]/100),hi=Math.round(e*p[1]/100);
+r.innerHTML='<div class="v w">EBV ≈ '+Math.round(e)+' mL<br>Perkiraan kehilangan darah ≈ '+(k==3?'&gt; '+lo:(k==0?'&lt; '+hi:lo+' - '+hi))+' mL</div><div class="upd"><b>Praktik terkini:</b> kristaloid awal maksimal sekitar 1 liter (hangat); pada kelas III-IV beri produk darah dini dan kendalikan sumber perdarahan. Aturan 3:1 hanya untuk memahami konsep historis, bukan target pemberian.</div>'}
+c.querySelector("#bb").oninput=upd;c.querySelector("#kl").onchange=upd;upd();el.appendChild(c);
+el.appendChild($('<div class="card"><h3>Kelas syok hemoragik (dewasa 70 kg)</h3><div class="tw"><table><tr><th></th><th>I</th><th>II</th><th>III</th><th>IV</th></tr><tr><td>Darah hilang</td><td>&lt;15%</td><td>15-30%</td><td>30-40%</td><td>&gt;40%</td></tr><tr><td>Nadi</td><td>&lt;100</td><td>&gt;100</td><td>&gt;120</td><td>&gt;140</td></tr><tr><td>TD</td><td>Normal</td><td>Normal</td><td>Turun</td><td>Turun</td></tr><tr><td>RR</td><td>14-20</td><td>20-30</td><td>30-40</td><td>&gt;35</td></tr><tr><td>CRT</td><td>Normal</td><td>&gt;2 dtk</td><td>&gt;2 dtk</td><td>Tak terdeteksi</td></tr><tr><td>Urine (mL/jam)</td><td>&gt;30</td><td>20-30</td><td>10-20</td><td>0-10</td></tr><tr><td>Mental</td><td>Sadar, haus</td><td>Gelisah</td><td>Gelisah, ngantuk</td><td>Bingung, tak sadar</td></tr></table></div></div>'));
+el.appendChild($('<div class="card"><h3>Obat vasoaktif pada syok kardiogenik</h3><div class="tw"><table><tr><th>Obat</th><th>Kelas</th><th>Dosis (acuan)</th><th>Catatan</th></tr><tr><td>Dobutamin</td><td>Inotropik</td><td>2-20 mcg/kgBB/mnt</td><td>Pantau HR dan TD</td></tr><tr><td>Dopamin</td><td>Inotropik, vasokonstriksi</td><td>2-20 mcg/kgBB/mnt</td><td>Hentikan bila takidisritmia</td></tr><tr><td>Norepinefrin</td><td>Vasopresor</td><td>0,5-30 mcg/mnt</td><td>Pantau disritmia, nyeri dada</td></tr><tr><td>Nitrogliserin</td><td>Vasodilator</td><td>Mulai 5 mcg/mnt, maks 200 mcg/mnt</td><td>Pantau TD, refleks takikardia</td></tr></table></div><div class="upd">Pada materi pelatihan rentang dobutamin tertulis 2-40 di satu tabel dan 2-20 di algoritma; dopamin 5-20 vs 2-20. Angka di atas mengikuti algoritma. Mohon dikonfirmasi fasilitator. Titrasi atas instruksi dokter.</div></div>'));
+nextBtn(el)};
+
+R.kasus=function(el){quiz(el,[
+["Pria 30 th, fraktur femur terbuka, nadi 125, TD 90/60, CRT 4 detik, bingung. Langkah paling sesuai praktik terkini?",["Guyur kristaloid 5 liter","Kendalikan perdarahan, 2 akses besar, kristaloid hangat sekitar 1 liter, siapkan darah","Observasi","Beri dopamin"],1,"Kelas III-IV: kendalikan sumber perdarahan, batasi kristaloid, siapkan produk darah dini."],
+["Wanita 60 th, pneumonia, demam, TD 80/45, laktat tinggi. Yang tepat?",["Tunggu hasil kultur dulu","Kultur lalu antibiotik secepatnya (≤ 1 jam), kristaloid ≥ 30 mL/kgBB, norepinefrin bila hipotensi menetap, MAP 65","Hanya parasetamol","Diuretik"],1,"Syok septik adalah kedaruratan; antibiotik dini, cairan, dan norepinefrin."],
+["Setelah makan udang, pasien sesak, stridor, urtikaria, TD 70/40. Obat pertama?",["Difenhidramin","Epinefrin intramuskular","Metilprednisolon","Furosemid"],1,"Epinefrin IM adalah lini pertama; antihistamin hanya tambahan."],
+["Cedera servikal, TD 80/50, HR 48, kulit hangat. Jenis syok dan langkah?",["Hipovolemik: cairan sebanyak-banyaknya","Neurogenik: stabilisasi spinal, vasopresor, atropin untuk bradikardia, hati-hati cairan","Kardiogenik: nitrogliserin","Obstruktif: perikardiosentesis"],1,"Syok neurogenik: hipotensi disertai bradikardia dan kulit hangat."]],"Simulasi kasus","Pilih tindakan paling tepat.")};
+R.kuis=function(el){quiz(el,[
+["Tiga komponen aliran darah adekuat ke jaringan?",["Pompa jantung, sistem sirkulasi, volume darah","Paru, ginjal, hati","Otak, jantung, ginjal","Oksigen, glukosa, cairan"],0,"Pompa, pembuluh (sistem sirkulasi), dan volume darah."],
+["Syok yang disebabkan penurunan preload akibat perdarahan adalah…",["Kardiogenik","Hipovolemik","Obstruktif","Neurogenik"],1,"Perdarahan menurunkan volume sehingga preload turun."],
+["Tension pneumotoraks termasuk syok…",["Hipovolemik","Kardiogenik","Distributif","Obstruktif"],3,"Kompresi pada jantung dan pembuluh besar: obstruktif."],
+["Tanda perfusi optimal pada evaluasi?",["CRT &gt; 4 detik","Urine 30-60 mL/jam","Kulit dingin lembab","HR 140"],1,"Urine 30-60 mL/jam, CRT &lt; 2 detik, dan MAP sekitar 70 mmHg."],
+["Obat lini pertama anafilaksis?",["Difenhidramin","Epinefrin intramuskular","Deksametason","Furosemid"],1,"Epinefrin IM; antihistamin hanya tambahan."],
+["Target awal MAP pada syok septik dewasa (SSC 2026)?",["40 mmHg","65 mmHg","100 mmHg","120 mmHg"],1,"MAP awal 65 mmHg (usia ≥ 65 th: 60-65)."],
+["Vasopresor lini pertama syok septik?",["Dopamin","Norepinefrin","Fenilefrin","Dobutamin"],1,"Norepinefrin."],
+["Pada perdarahan kelas III-IV, selain kristaloid terbatas kita perlu…",["Hanya kristaloid","Produk darah dini","Koloid saja","Diuretik"],1,"Resusitasi dengan produk darah dini."],
+["Posisi kaki ditinggikan dikontraindikasikan pada…",["Hipotensi","Trauma servikal","Syok septik","Anafilaksis"],1,"Kontraindikasi pada trauma servikal."],
+["D, E, F, G pada trauma adalah…",["Disability, Exposure, Foley, Gastric tube","Drugs, ECG, Fluids, Glucose","Defib, Epinefrin, Furosemid, Glukosa","Diagnosis, Evaluasi, Follow-up, Goal"],0,"Disability, Exposure, Foley catheter, Gastric tube."]],"Kuis akhir","Uji pemahamanmu.")};
+
+R.pustaka=function(el){
+var L=[["American Heart Association. Part 9: Adult Advanced Life Support. 2025 American Heart Association Guidelines for Cardiopulmonary Resuscitation and Emergency Cardiovascular Care. Circulation. 2025;152(suppl 2):S538-S577. doi:10.1161/CIR.0000000000001376.","https://pubmed.ncbi.nlm.nih.gov/41122884/"],["American Heart Association. Part 10: Adult and Pediatric Special Circumstances of Resuscitation. 2025 American Heart Association Guidelines for CPR and ECC. Circulation. 2025;152(suppl 2):S578-S672. doi:10.1161/CIR.0000000000001380.","https://cpr.heart.org/en/resuscitation-science/cpr-and-ecc-guidelines/adult-and-pediatric-special-circumstances-of-resuscitation"],["American Heart Association. Part 11: Post-Cardiac Arrest Care. 2025 American Heart Association Guidelines for CPR and ECC. Circulation. 2025;152(suppl 2):S673-S718. doi:10.1161/CIR.0000000000001375.","https://cpr.heart.org/en/resuscitation-science/cpr-and-ecc-guidelines/post-cardiac-arrest-care"],["Prescott HC, Antonelli M, Alhazzani W, et al. Executive Summary: Surviving Sepsis Campaign: International Guidelines for Management of Sepsis and Septic Shock 2026. Crit Care Med. 2026. doi:10.1097/CCM.0000000000007089.","https://www.sccm.org/SurvivingSepsisCampaign/Guidelines/Adult-Patients"],["American College of Surgeons. Advanced Trauma Life Support (ATLS) Student Course Manual, 10th ed. Chicago: American College of Surgeons; 2018.",""]];
+var c=$('<div class="card"><h2>Daftar pustaka</h2><ol id="pl"></ol><p class="note">Modul ini adalah bahan belajar mandiri setelah pelatihan dan tidak menggantikan pedoman resmi. Untuk keputusan klinis, rujuk pedoman terbaru dan protokol institusi.</p></div>');
+L.forEach(function(l){var li=document.createElement("li");li.style.margin="8px 0";li.textContent=l[0];if(l[1]){li.appendChild(document.createElement("br"));var a=document.createElement("a");a.href=l[1];a.target="_blank";a.rel="noopener";a.textContent=l[1];a.style.cssText="word-break:break-all;font-size:.85rem;color:var(--ac)";li.appendChild(a)}c.querySelector("#pl").appendChild(li)});
+el.appendChild(c)};
+go(0);
+</script></body></html>
