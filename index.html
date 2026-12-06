@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Modul ACLS: Pasca Henti Jantung</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#fff7f0;--card:#fff;--tx:#2a1d1a;--mut:#7a6a63;--ac:#d9480f;--ac2:#f59f00;--ok:#2f9e44;--bad:#c92a2a;--bd:#f1d9c9;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1b1412;--card:#271d1a;--tx:#f6ebe5;--mut:#b9a79e;--ac:#ff8a4c;--ac2:#fcc419;--ok:#69db7c;--bad:#ff8787;--bd:#43322c}}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{padding:22px 16px 10px;text-align:center}
+h1{margin:0;font-size:1.5rem}h1 span{color:var(--ac)}
+.sub{color:var(--mut);font-size:.9rem;margin:4px 0 12px}
+.ecg{width:100%;max-width:420px;height:46px}
+.ecg path{stroke:var(--ac);stroke-width:2.5;fill:none;stroke-dasharray:600;stroke-dashoffset:600;animation:d 2.8s linear infinite}
+@keyframes d{to{stroke-dashoffset:-600}}
+.bar{height:8px;background:var(--bd);border-radius:9px;max-width:520px;margin:8px auto 0;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--ac),var(--ac2));transition:width .4s}
+nav{display:flex;gap:6px;overflow-x:auto;padding:10px 12px;position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:5}
+nav button{flex:none;border:1px solid var(--bd);background:var(--card);color:var(--tx);padding:8px 13px;border-radius:99px;cursor:pointer;font:inherit;font-size:.88rem}
+nav button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+nav button.seen::after{content:" ✓";color:var(--ok)}
+main{max-width:720px;margin:0 auto;padding:6px 14px 50px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:16px;margin:12px 0}
+h2{margin:6px 0 8px;font-size:1.25rem}h3{margin:0 0 6px;font-size:1.05rem}
+.pill{display:inline-block;background:var(--ac);color:#fff;border-radius:99px;padding:2px 10px;font-size:.78rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.flip{perspective:700px;height:130px;cursor:pointer;position:relative}
+.flip div{position:absolute;inset:0;border-radius:14px;padding:10px;display:flex;align-items:center;justify-content:center;text-align:center;backface-visibility:hidden;transition:transform .5s;font-size:.85rem}
+.flip .f{background:var(--ac);color:#fff;font-weight:700}
+.flip .b{background:var(--card);border:2px solid var(--ac);transform:rotateY(180deg)}
+.flip.on .f{transform:rotateY(180deg)}.flip.on .b{transform:rotateY(0)}
+.btn{background:var(--ac);color:#fff;border:0;border-radius:12px;padding:10px 16px;font:inherit;cursor:pointer}
+.btn.g{background:transparent;color:var(--ac);border:1px solid var(--ac)}
+.opt{display:block;width:100%;text-align:left;margin:7px 0;padding:11px 13px;border-radius:12px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font:inherit;cursor:pointer}
+.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 15%,var(--card))}
+.opt.no{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 15%,var(--card))}
+.note{font-size:.85rem;color:var(--mut);border-left:3px solid var(--ac2);padding-left:10px;margin-top:10px}
+.warn{background:color-mix(in srgb,var(--bad) 14%,var(--card));border-radius:12px;padding:12px;margin-top:10px}
+.dose{font-weight:700;color:var(--ac)}
+.row{display:flex;gap:8px;justify-content:space-between;margin-top:12px}
+.fb{border:2px solid var(--bd);border-radius:12px;padding:10px 12px;cursor:pointer;background:var(--card)}.fb:hover{border-color:var(--ac)}.fb .ft{font-weight:600}.fb .fd{font-weight:400;font-size:.92rem;margin-top:8px}
+.k1{background:color-mix(in srgb,var(--ac) 14%,var(--card))}.k2{background:color-mix(in srgb,var(--ac2) 20%,var(--card))}.k3{background:color-mix(in srgb,var(--ok) 18%,var(--card))}.k4{background:color-mix(in srgb,#4dabf7 20%,var(--card))}
+.ar{text-align:center;color:var(--ac);line-height:1.5}.br{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tr{display:grid;grid-template-columns:1fr 100px;gap:8px;align-items:center;margin:10px 0}
+.tr input{width:100%;padding:9px;border-radius:10px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);font:inherit}
+.st{grid-column:1/-1;font-size:.88rem;padding:8px 10px;border-radius:10px;display:none}
+.st.s{display:block;background:color-mix(in srgb,var(--ok) 18%,var(--card))}.st.u{display:block;background:color-mix(in srgb,var(--bad) 16%,var(--card))}
+.chk{display:flex;gap:10px;align-items:center;padding:8px 4px;border-bottom:1px dashed var(--bd);cursor:pointer}.chk input{width:20px;height:20px;accent-color:var(--ac)}
+</style></head><body>
+<header>
+<svg class="ecg" viewBox="0 0 420 46"><path d="M0 28H90l8-4 8 4h30l6 6 8-30 8 36 8-12h40l8-4 8 4h40l6 6 8-30 8 36 8-12h80"/></svg>
+<h1>Pasca Henti Jantung <span>ACLS</span></h1>
+<div class="sub">Modul belajar mandiri untuk Penata Anestesi · Mengacu pada AHA 2025</div>
+<div class="bar"><i id="pg"></i></div>
+</header>
+<nav id="nav"></nav>
+<main id="app"></main>
+<script>
+var tabs=[["Mulai","start"],["Algoritma","algo"],["Cek Target","tgt"],["Komponen","komp"],["5H 5T","hht"],["Kasus","kasus"],["Kuis","kuis"],["Pustaka","pustaka"]];
+var seen={},cur=0,nav=document.getElementById("nav"),app=document.getElementById("app"),R={};
+function $(h){var d=document.createElement("div");d.innerHTML=h;return d}
+function go(i){cur=i;seen[i]=1;nav.innerHTML="";tabs.forEach(function(t,j){var b=document.createElement("button");b.textContent=t[0];b.className=(j==cur?"on ":"")+(seen[j]&&j!=cur?"seen":"");b.onclick=function(){go(j)};nav.appendChild(b)});app.innerHTML="";R[tabs[i][1]](app);document.getElementById("pg").style.width=(Object.keys(seen).length/tabs.length*100)+"%";window.scrollTo(0,0)}
+function nextBtn(el){if(cur<tabs.length-1){var d=$('<div class="row"><span></span><button class="btn">Lanjut: '+tabs[cur+1][0]+' →</button></div>');d.querySelector("button").onclick=function(){go(cur+1)};el.appendChild(d)}}
+function tog(c,s){c.onclick=function(){var h=c.querySelector(s);h.style.display=h.style.display=="none"?"block":"none"}}
+function acc(el,items){items.forEach(function(d){var c=$('<div class="card" style="cursor:pointer"><h3>'+d[0]+'</h3><div class="hid" style="display:none">'+d[1]+'</div></div>').firstChild;tog(c,".hid");el.appendChild(c)})}
+function fbox(t,k,d){var b=$('<div class="fb '+k+'"><div class="ft">'+t+'</div><div class="fd" style="display:none">'+d+'</div></div>').firstChild;tog(b,".fd");return b}
+function ar(){return $('<div class="ar">▼</div>').firstChild}
+function quiz(el,Q,title,intro){var i=0,sc=0,c=$('<div class="card"><h2>'+title+'</h2><p>'+intro+'</p><div id="q"></div></div>');
+function draw(){var q=c.querySelector("#q");if(i>=Q.length){q.innerHTML='<div class="v" style="padding:12px;border-radius:12px;background:color-mix(in srgb,var(--ok) 18%,var(--card));font-weight:600">Selesai! Skor kamu: '+sc+' dari '+Q.length+'</div><div class="row"><button class="btn g" id="rs">Ulangi</button></div>';q.querySelector("#rs").onclick=function(){i=0;sc=0;draw()};return}
+var x=Q[i];q.innerHTML='<span class="pill">'+(i+1)+'/'+Q.length+'</span><h3 style="margin-top:8px">'+x[0]+'</h3><div id="o"></div><div id="fb"></div>';
+x[1].forEach(function(o,k){var b=document.createElement("button");b.className="opt";b.innerHTML=o;b.onclick=function(){q.querySelectorAll(".opt").forEach(function(a,j){a.disabled=true;if(j==x[2])a.classList.add("ok")});if(k!=x[2])b.classList.add("no");else sc++;q.querySelector("#fb").innerHTML='<div class="note">'+x[3]+'</div><div class="row"><span></span><button class="btn" id="n">'+(i<Q.length-1?"Lanjut →":"Lihat skor")+'</button></div>';q.querySelector("#n").onclick=function(){i++;draw()}};q.querySelector("#o").appendChild(b)})}
+draw();el.appendChild(c)}
+
+R.start=function(el){
+el.appendChild($('<div class="card"><span class="pill">Tujuan</span><h2>Apa yang akan kamu kuasai?</h2><p>Peserta mampu melakukan penatalaksanaan pasien pasca henti jantung sesuai prosedur: menjelaskan gambaran pasca henti jantung, melakukan evaluasi klinis, dan melakukan penatalaksanaan.</p></div>'));
+el.appendChild($('<div class="card"><h2>Mengapa perawatan pasca henti jantung penting?</h2><p>Pasien yang kembali ke sirkulasi spontan (<b>ROSC</b>) tetap berisiko tinggi meninggal, dan kematian paling banyak terjadi dalam <b>24 jam pertama</b>. Perawatan pasca resusitasi yang baik menurunkan morbiditas dan mortalitas akibat hemodinamik yang tidak stabil, gagal multiorgan, dan kerusakan otak.</p></div>'));
+var c=$('<div class="card"><h2>ROSC tercapai. Lalu apa?</h2><p>Nadi teraba dan napas spontan sudah ada... <b>Now what?</b></p><button class="btn" id="rv">Tampilkan tujuan perawatan</button><div id="rt" style="display:none;margin-top:10px"><ol><li>Optimalisasi fungsi kardiopulmoner dan organ vital</li><li>Stabilisasi dan persiapan pasien untuk transportasi ke fasilitas lanjutan</li><li>Identifikasi faktor pencetus dan cegah henti jantung berulang</li></ol></div></div>');
+c.querySelector("#rv").onclick=function(){c.querySelector("#rt").style.display="block"};el.appendChild(c);
+el.appendChild($('<div class="card"><span class="pill">Update AHA 2025</span><h2>Yang perlu kamu ingat</h2><ul><li>Target SpO2 <b>90-98%</b> (PaO2 60-105 mmHg); gunakan FiO2 100% hanya sampai SpO2 terukur andal.</li><li>PaCO2 <b>35-45 mmHg</b>; MAP <b>≥ 65 mmHg</b>.</li><li>Pasien yang tidak mengikuti perintah: kontrol suhu terencana <b>32-37,5 °C</b> minimal <b>36 jam</b>.</li><li>Hindari glukosa &lt; 70 dan &gt; 180 mg/dL.</li></ul><p class="note">Sumber: AHA 2025 Adult Post-Cardiac Arrest Care Algorithm dan Part 11 Post-Cardiac Arrest Care.</p></div>'));
+nextBtn(el)};
+
+R.algo=function(el){
+el.appendChild($('<div class="card"><h2>Algoritma perawatan pasca henti jantung dewasa</h2><p>Ketuk setiap kotak pada bagan untuk membuka penjelasannya. Banyak tindakan berjalan bersamaan.</p></div>'));
+var fc=$('<div class="card"></div>').firstChild;
+fc.appendChild(fbox('1 · ROSC (kembalinya sirkulasi spontan)','k1','Nadi teraba dan/atau napas spontan. Resusitasi tetap berlanjut pada fase pasca ROSC.'));fc.appendChild(ar());
+fc.appendChild(fbox('2 · Stabilisasi awal: napas, oksigenasi, hemodinamik','k2','<b>Jalan napas:</b> pasang atau pertahankan alat jalan napas lanjut (ETT), konfirmasi posisi dengan auskultasi lima titik dan kapnografi.<br><b>Oksigenasi dan ventilasi:</b> FiO2 100% sampai SpO2 terukur andal, lalu titrasi SpO2 <span class="dose">90-98%</span> (PaO2 60-105 mmHg); atur ventilasi ke PaCO2 <span class="dose">35-45 mmHg</span> (kecuali asidemia berat). Bantuan napas 10 x/mnt.<br><b>Hemodinamik:</b> MAP <span class="dose">≥ 65 mmHg</span> dengan cairan dan vasopresor bila perlu.'));fc.appendChild(ar());
+fc.appendChild(fbox('3 · EKG 12 lead','k3','Rekam sesegera mungkin untuk mencari STEMI atau iskemia berat.'));fc.appendChild(ar());
+fc.appendChild(fbox('4 · Intervensi jantung emergensi?','k2','Pertimbangkan angiografi koroner emergensi dan/atau dukungan sirkulasi mekanik bila ada STEMI, syok kardiogenik tidak stabil, atau iskemia miokard berat. Dukungan sirkulasi mekanik tidak digunakan rutin, hanya pada pasien terpilih.'));fc.appendChild(ar());
+fc.appendChild(fbox('5 · Mengikuti perintah?','k3','Beri perintah sederhana setelah sedasi dan pelumpuh otot dihentikan.'));
+var br=$('<div class="br" style="margin-top:6px"></div>').firstChild;
+br.appendChild(fbox('YA: perawatan kritis lanjutan','k4','Pasien sadar dan mengikuti perintah. Lanjutkan perawatan kritis, cari dan atasi penyebab henti jantung.'));
+br.appendChild(fbox('TIDAK / tidak yakin: kontrol suhu','k2','Mulai <b>kontrol suhu terencana 32-37,5 °C</b> (minimal 36 jam), EEG, pertimbangkan CT untuk mencari penyebab, dan prognostikasi multimodal pada waktu yang tepat (tidak terburu-buru).'));
+fc.appendChild(br);fc.appendChild(ar());
+fc.appendChild(fbox('6 · Perawatan kritis lanjutan','k4','PaO2 60-105 mmHg, PaCO2 35-45 mmHg, MAP ≥ 65 mmHg, hindari glukosa &lt; 70 dan &gt; 180 mg/dL. Pertimbangkan antibiotik. Pantau suhu sentral dan EEG bila tersedia.'));fc.appendChild(ar());
+fc.appendChild(fbox('7 · Atasi penyebab dan komplikasi','k1','Evaluasi dan atasi penyebab reversibel (5H 5T) secara cepat, dan libatkan ahli untuk pengelolaan berkelanjutan.'));
+el.appendChild(fc);nextBtn(el)};
+
+R.tgt=function(el){
+var F=[["SpO2 (%)",90,98,"Di bawah 90%: hipoksemia, tingkatkan oksigenasi.","Di atas 98%: hiperoksia, turunkan FiO2."],["PaCO2 (mmHg)",35,45,"Terlalu rendah (hiperventilasi): risiko iskemia otak, kurangi frekuensi atau volume napas.","Terlalu tinggi: tingkatkan ventilasi."],["MAP (mmHg)",65,300,"Hipotensi: beri cairan dan vasopresor sesuai instruksi, cari penyebab.","Di atas target."],["Glukosa (mg/dL)",70,180,"Hipoglikemia: koreksi.","Hiperglikemia: kendalikan sesuai protokol."],["Suhu (°C)",32,37.5,"Di bawah 32 °C: hangatkan perlahan ke rentang target.","Di atas 37,5 °C: demam, cegah dan turunkan dengan kontrol suhu aktif."]];
+var c=$('<div class="card"><h2>Cek target pasien</h2><p>Masukkan hasil pemantauan, lalu lihat apakah sudah dalam target AHA 2025.</p><div id="fs"></div><p class="note">Suhu berlaku untuk pasien yang tidak mengikuti perintah. Ini alat belajar, bukan pengganti penilaian klinis.</p></div>');
+F.forEach(function(f){var r=$('<div class="tr"><label>'+f[0]+' <small style="color:var(--mut)">target '+(f[2]>=300?"≥ "+f[1]:f[1]+"-"+f[2])+'</small></label><input type="number" step="any" inputmode="decimal"><div class="st"></div></div>').firstChild;var i=r.querySelector("input"),s=r.querySelector(".st");i.oninput=function(){var v=parseFloat(i.value);if(isNaN(v)){s.className="st";return}if(v<f[1]){s.className="st u";s.textContent=f[3]}else if(v>f[2]){s.className="st u";s.textContent=f[4]}else{s.className="st s";s.textContent="Dalam target ✓"}};c.querySelector("#fs").appendChild(r)});
+el.appendChild(c);nextBtn(el)};
+
+R.komp=function(el){
+el.appendChild($('<div class="card"><h2>5 komponen yang harus dijaga</h2><p>Ventilasi dan oksigenasi, hemodinamik, kardiovaskular, neurologis, metabolik. Ketuk untuk membuka detail.</p></div>'));
+acc(el,[["🫁 Ventilasi dan oksigenasi","<ul><li>Pasang atau pertahankan ETT; konfirmasi dengan auskultasi lima titik dan kapnografi; suction bila ada cairan atau lendir.</li><li>FiO2 100% sampai SpO2 terukur andal, lalu titrasi SpO2 90-98%.</li><li>PaCO2 35-45 mmHg; bantuan napas 10 x/mnt; volume tidal protektif paru (lazimnya 6-8 mL/kgBB).</li><li><b>Hindari hiperventilasi</b>: CO2 rendah menyebabkan penyempitan pembuluh darah otak dan iskemia otak.</li></ul>"],
+["❤️ Hemodinamik","<ul><li>Target MAP ≥ 65 mmHg; hindari hipotensi.</li><li>Tingkatkan preload: bolus kristaloid (lazimnya 2-4 mL/kgBB dalam 10 menit) sesuai toleransi pasien.</li><li>Vasopresor atau inotropik sesuai instruksi dokter: norepinefrin <span class='dose'>0,1-0,5 mcg/kgBB/mnt</span>, epinefrin <span class='dose'>2-10 mcg/mnt</span>, dopamin <span class='dose'>5-20 mcg/kgBB/mnt</span>.</li></ul>"],
+["🫀 Kardiovaskular","<ul><li>Rekam EKG 12 lead; bila STEMI atau ACS, kolaborasi dokter untuk reperfusi (PCI).</li><li>Jaga elektrolit normal; hindari hipokalemia karena memicu aritmia (batas lazim K ≥ 3,5 mEq/L).</li></ul>"],
+["🧠 Neurologis","<ul><li>Beri perintah sederhana untuk menilai kesadaran.</li><li>Mengikuti perintah: telusuri penyebab henti jantung.</li><li>Tidak mengikuti perintah atau tidak yakin: kontrol suhu terencana, pantau kejang (EEG), pertimbangkan CT.</li><li>Prognostikasi dilakukan multimodal dan pada waktu yang tepat, bukan terburu-buru.</li></ul>"],
+["🧪 Metabolik","<ul><li>Periksa elektrolit, glukosa, foto toraks, dan EKG untuk mencari penyebab reversibel (5H 5T).</li><li>Jaga glukosa 70-180 mg/dL; pertimbangkan antibiotik.</li><li>Pantau suhu sentral berkelanjutan.</li></ul>"],
+["🌡️ Kontrol suhu (TTM)","<p>Untuk pasien yang tidak mengikuti perintah setelah ROSC: pertahankan suhu konstan <b>32-37,5 °C</b> minimal <b>36 jam</b> dan cegah demam.</p><ul><li>Metode: pad pendingin, infus NaCl 0,9% dingin (4 °C); es pada lipatan tubuh sebagai cara sederhana bila alat tidak tersedia.</li><li>Rewarming perlahan, umumnya sekitar 0,5 °C per jam.</li><li>Perlu pemantauan ICU: aritmia, infeksi, gangguan koagulasi, gangguan elektrolit.</li></ul>"]]);
+nextBtn(el)};
+
+R.hht=function(el){
+var H=[["Hipovolemia","Beri cairan sesuai kebutuhan."],["Hipoksia","Pastikan oksigenasi dan ventilasi adekuat."],["Hidrogen ion (asidosis)","Perbaiki ventilasi dan perfusi."],["Hipo/Hiperkalemia","Periksa elektrolit, koreksi."],["Hipotermia","Cek suhu sentral dan atur kontrol suhu."],["Tension pneumothorax","Curigai bila napas dan hemodinamik memburuk; butuh dekompresi."],["Tamponade jantung","Butuh evakuasi cairan perikard."],["Toksin","Pikirkan obat dan keracunan."],["Trombosis paru","Pertimbangkan emboli paru."],["Trombosis koroner","EKG 12 lead; pertimbangkan reperfusi."]];
+var c=$('<div class="card"><h2>Penyebab reversibel: 5H 5T</h2><p class="note" style="margin-top:0">Ketuk kartu untuk melihat petunjuk tindakan.</p><div class="grid"></div></div>');
+H.forEach(function(h){var f=$('<div class="flip"><div class="f">'+h[0]+'</div><div class="b">'+h[1]+'</div></div>').firstChild;f.onclick=function(){f.classList.toggle("on")};c.querySelector(".grid").appendChild(f)});
+el.appendChild(c);nextBtn(el)};
+
+R.kasus=function(el){quiz(el,[
+["Pasca ROSC, pasien terintubasi, FiO2 100%, SpO2 100%. Langkah tepat?",["Pertahankan FiO2 100%","Titrasi FiO2 agar SpO2 90-98%","Turunkan SpO2 ke 85%","Hentikan oksigen"],1,"FiO2 100% hanya sampai SpO2 terukur andal; selanjutnya titrasi ke 90-98% untuk menghindari hiperoksia."],
+["Pasca ROSC, TD 78/45 mmHg (MAP sekitar 56). Prioritas?",["Observasi","Perbaiki hipotensi: cairan dan vasopresor, cari penyebab","Hanya turunkan FiO2","Tunggu 1 jam"],1,"Target MAP ≥ 65 mmHg. Hipotensi harus segera dikoreksi."],
+["Pasca ROSC, EKG menunjukkan ST elevasi, pasien tidak mengikuti perintah. Yang tepat?",["Tunda sampai sadar","Pertimbangkan angiografi koroner emergensi dan kontrol suhu terencana","Hanya observasi","Pulangkan"],1,"STEMI pasca ROSC dipertimbangkan untuk intervensi koroner emergensi; koma bukan alasan menunda."]],"Simulasi kasus","Pilih tindakan paling tepat.")};
+R.kuis=function(el){quiz(el,[
+["Kematian pasca ROSC paling banyak terjadi dalam…",["24 jam pertama","1 minggu","1 bulan","1 tahun"],0,"Risiko tertinggi ada pada 24 jam pertama."],
+["Target SpO2 pasca ROSC menurut AHA 2025?",["80-85%","90-98%","99-100%","85-90%"],1,"SpO2 90-98% (PaO2 60-105 mmHg)."],
+["Target PaCO2?",["20-30 mmHg","35-45 mmHg","50-60 mmHg","Bebas"],1,"PaCO2 35-45 mmHg."],
+["Target MAP minimal?",["≥ 45 mmHg","≥ 55 mmHg","≥ 65 mmHg","≥ 100 mmHg"],2,"MAP ≥ 65 mmHg."],
+["Pasien tidak mengikuti perintah pasca ROSC. Yang dilakukan?",["Tanpa kontrol suhu","Kontrol suhu terencana 32-37,5 °C minimal 36 jam","Hangatkan sampai 40 °C","Dinginkan sampai 25 °C"],1,"Kontrol suhu aktif dan cegah demam."],
+["Rentang glukosa yang dijaga?",["&lt; 40 mg/dL","70-180 mg/dL","200-300 mg/dL","Tidak perlu"],1,"Hindari glukosa &lt; 70 dan &gt; 180 mg/dL."],
+["Mengapa hiperventilasi dihindari?",["Meningkatkan SpO2","CO2 rendah menyempitkan pembuluh darah otak, risiko iskemia","Menaikkan suhu","Tidak berbahaya"],1,"Hipokapnia mengurangi aliran darah otak."],
+["EKG pasca ROSC menunjukkan STEMI. Langkah?",["Abaikan","Pertimbangkan angiografi koroner emergensi","Tunggu 72 jam","Hanya beri oksigen"],1,"Kolaborasi untuk reperfusi (PCI)."]],"Kuis akhir","Uji pemahamanmu.")};
+
+R.pustaka=function(el){
+var L=[["American Heart Association. Part 11: Post-Cardiac Arrest Care. 2025 American Heart Association Guidelines for Cardiopulmonary Resuscitation and Emergency Cardiovascular Care. Circulation. 2025;152(suppl 2):S673-S718. doi:10.1161/CIR.0000000000001375.","https://cpr.heart.org/en/resuscitation-science/cpr-and-ecc-guidelines/post-cardiac-arrest-care"],["American Heart Association. Adult Post-Cardiac Arrest Care Algorithm. 2025 AHA Guidelines for CPR and ECC. Dallas: American Heart Association; 2025.","https://cpr.heart.org/-/media/CPR-Files/CPR-Guidelines-Files/2025-Algorithms/PCAC-Algorithm-ACLS-PCAC-250527.pdf"],["American Heart Association. Part 1: Executive Summary: 2025 American Heart Association Guidelines for Cardiopulmonary Resuscitation and Emergency Cardiovascular Care. Circulation. 2025;152(16_suppl_2):S284-S312. doi:10.1161/CIR.0000000000001372.","https://pubmed.ncbi.nlm.nih.gov/41122893/"],["European Resuscitation Council and European Society of Intensive Care Medicine guidelines 2025: post-resuscitation care. Intensive Care Med. 2025;51(12):2213-2288. doi:10.1007/s00134-025-08117-3.","https://pubmed.ncbi.nlm.nih.gov/41123621/"]];
+var c=$('<div class="card"><h2>Daftar pustaka</h2><ol id="pl"></ol><p class="note">Modul ini adalah bahan belajar mandiri setelah pelatihan dan tidak menggantikan pedoman resmi. Untuk keputusan klinis, rujuk pedoman terbaru dan protokol institusi.</p></div>');
+L.forEach(function(l){var li=document.createElement("li");li.style.margin="8px 0";li.textContent=l[0];li.appendChild(document.createElement("br"));var a=document.createElement("a");a.href=l[1];a.target="_blank";a.rel="noopener";a.textContent=l[1];a.style.cssText="word-break:break-all;font-size:.85rem;color:var(--ac)";li.appendChild(a);c.querySelector("#pl").appendChild(li)});
+el.appendChild(c)};
+go(0);
+</script></body></html>
